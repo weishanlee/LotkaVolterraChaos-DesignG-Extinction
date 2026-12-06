@@ -74,7 +74,7 @@ Validator + reproduction:
 Claim inventories, report, manifest, data:
 
     current_claims_designG_v1.json    # validator-native claim inventory (98 claims, 94 of them
-                                      #        quoted in the manuscript and quote-checked; refreshed 2026-11-21)
+                                      #        quoted in the manuscript and quote-checked; refreshed 2026-12-06)
     submitted_claims_designG_v1.json  # FROZEN inventory of the 77 quoted numbers of the July 2026 version of the manuscript
                                       #        (regression reference for reproduce_designG_v1.py; it still lists claims no longer
                                       #        in the manuscript, the row numbers in its notes refer to the validation report
@@ -470,7 +470,7 @@ was run on 2026-11-10 (UTC) from the authoring tree's copy of `codes/`. The vali
 outputs, with the claims inventory re-pinned to the text of this version (its main text and
 Supplementary Material) and in its latest amended state, so that the record's manuscript line
 references match the shipped text; the record states the time of that validation run,
-2026-11-21T19:03:23.572936+00:00 (its `_meta.generated`, repeated on line 3 of
+2026-12-06T06:06:59.082490+00:00 (its `_meta.generated`, repeated on line 3 of
 `report_calculation_v2.md`). Every value, status and gate in it equals that of the record of
 2026-10-24, run on the outputs behind the shipped `data/designG/` reference (whose dynamics and
 ergodic values files were regenerated later with every result unchanged; see the next two
@@ -504,8 +504,8 @@ configurations included; the checkpoint it wrote, which a bare run of `run_desig
 (see "Figures only" below), replaced the shipped one of 2026-10-21 and differs from it only in the
 run time recorded for each configuration (`wall_s`). Apart from the provenance block (its time, that
 note and the two output directories), the list of figure paths and those run times, the new values
-file equals the replaced one value for value. Of the six figures that this run drew, the four that
-the manuscript uses are byte-identical to those in `../figures`. The run also wrote the archive of
+file equals the replaced one value for value. Of the six figures that this run drew, three of the four that
+the manuscript uses are byte-identical to those in `../figures`; the fourth, `designG_jury_band.png`, differs only in its legend, which gives the Jury lower edge 8 sqrt(3) - 12 as 1.8564 in `../figures` and as 1.856 in the figure this run drew. The run also wrote the archive of
 initial conditions, `data/designG/ics/`, again: its two `.npy` arrays are byte-identical to those
 they replaced, and its two `.json` descriptions differ from theirs only in `written_utc`, which
 read 2026-10-17T16:44:08.873241 (`ic.runif`) and 2026-10-17T16:44:08.875720 (`ic.rlogy`) and now

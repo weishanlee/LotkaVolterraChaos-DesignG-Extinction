@@ -60,13 +60,13 @@
    ],
    "bundle": {
     "path": "README.md",
-    "sha256": "0e9c97b0fcbc68ff76dda61fe50d96cfdd69f6ea6870bedc8a4e5bed60bec2da",
-    "size_bytes": 47502
+    "sha256": "fccf6c0f303b38ab1fc0703c7ffe33f59881f520f07215adbee40ba093e10ba2",
+    "size_bytes": 47691
    },
    "companion": {
     "path": "codes/README.md",
-    "sha256": "0e9c97b0fcbc68ff76dda61fe50d96cfdd69f6ea6870bedc8a4e5bed60bec2da",
-    "size_bytes": 47502
+    "sha256": "fccf6c0f303b38ab1fc0703c7ffe33f59881f520f07215adbee40ba093e10ba2",
+    "size_bytes": 47691
    }
   },
   {
@@ -105,13 +105,13 @@
    ],
    "bundle": {
     "path": "current_claims_designG_v1.json",
-    "sha256": "55e0a765042ced026545e0737fb5247a386b44ac236d40a3494ca6cf86e5867e",
-    "size_bytes": 202300
+    "sha256": "c6148722d53d323fa5f8332858eecc3dc5a5b6230b82f22a0f7f83e3bb93ec6e",
+    "size_bytes": 202880
    },
    "companion": {
     "path": "codes/current_claims_designG_v1.json",
-    "sha256": "55e0a765042ced026545e0737fb5247a386b44ac236d40a3494ca6cf86e5867e",
-    "size_bytes": 202300
+    "sha256": "c6148722d53d323fa5f8332858eecc3dc5a5b6230b82f22a0f7f83e3bb93ec6e",
+    "size_bytes": 202880
    }
   },
   {
@@ -411,13 +411,13 @@
    ],
    "bundle": {
     "path": "data/designG/validation_designG_v1.json",
-    "sha256": "23e37913438ea6d5b10ce6a7d4f0392be11265b316ac27fea7ca3cbd2941565f",
-    "size_bytes": 131924
+    "sha256": "95106604fc9253772fb312a1b8790714aac3e763b978522d318c37ea6f76374a",
+    "size_bytes": 131904
    },
    "companion": {
     "path": "codes/data/designG/validation_designG_v1.json",
-    "sha256": "23e37913438ea6d5b10ce6a7d4f0392be11265b316ac27fea7ca3cbd2941565f",
-    "size_bytes": 131924
+    "sha256": "95106604fc9253772fb312a1b8790714aac3e763b978522d318c37ea6f76374a",
+    "size_bytes": 131904
    }
   },
   {
@@ -428,12 +428,12 @@
    ],
    "bundle": {
     "path": "designG_bifurcation_v2.py",
-    "sha256": "1cbdd277c4e5eb5cfd4d6ce7fc7d2ba8ada18896c8c0d9e9938c7ed385c93e1c",
+    "sha256": "931bc485b92346a381414d14dac769f34608bc5f000bbd937ce117b991da0d78",
     "size_bytes": 48189
    },
    "companion": {
     "path": "codes/designG_bifurcation_v2.py",
-    "sha256": "1cbdd277c4e5eb5cfd4d6ce7fc7d2ba8ada18896c8c0d9e9938c7ed385c93e1c",
+    "sha256": "931bc485b92346a381414d14dac769f34608bc5f000bbd937ce117b991da0d78",
     "size_bytes": 48189
    }
   },
@@ -462,13 +462,13 @@
    ],
    "bundle": {
     "path": "designG_dynamics_v4.py",
-    "sha256": "9a03b7113d354108bfc30dacb4c81ce20fdf32a4e120087709014c13f126a23f",
-    "size_bytes": 170508
+    "sha256": "fc4d5708358cfd9e0a9c5f6890fdc3f152f62f8e19ec42d5c20196569ac709ce",
+    "size_bytes": 170509
    },
    "companion": {
     "path": "codes/designG_dynamics_v4.py",
-    "sha256": "9a03b7113d354108bfc30dacb4c81ce20fdf32a4e120087709014c13f126a23f",
-    "size_bytes": 170508
+    "sha256": "fc4d5708358cfd9e0a9c5f6890fdc3f152f62f8e19ec42d5c20196569ac709ce",
+    "size_bytes": 170509
    }
   },
   {
@@ -547,13 +547,13 @@
    ],
    "bundle": {
     "path": "designG_schematics_v2.py",
-    "sha256": "4cf33bbe0ec8229f573c4e10b0fb7c5a32023f465d648749e08875276479eeed",
-    "size_bytes": 31167
+    "sha256": "5cfd21ea8d25cd2dc754d51a593e64c9d0e1b423d9306fea3050ab17b8a62ed8",
+    "size_bytes": 31189
    },
    "companion": {
     "path": "codes/designG_schematics_v2.py",
-    "sha256": "4cf33bbe0ec8229f573c4e10b0fb7c5a32023f465d648749e08875276479eeed",
-    "size_bytes": 31167
+    "sha256": "5cfd21ea8d25cd2dc754d51a593e64c9d0e1b423d9306fea3050ab17b8a62ed8",
+    "size_bytes": 31189
    }
   },
   {
@@ -581,13 +581,13 @@
    ],
    "bundle": {
     "path": "report_calculation_v2.md",
-    "sha256": "0e7e81e0a9f617eaff8149ec083de86b731c604cb5d1b1c7213ed2b67f4414f1",
-    "size_bytes": 74233
+    "sha256": "da5ffd7edb41b330a1f4e93a92dfe367b85de95604a12544478a8c3e0fe6794d",
+    "size_bytes": 74213
    },
    "companion": {
     "path": "codes/report_calculation_v2.md",
-    "sha256": "0e7e81e0a9f617eaff8149ec083de86b731c604cb5d1b1c7213ed2b67f4414f1",
-    "size_bytes": 74233
+    "sha256": "da5ffd7edb41b330a1f4e93a92dfe367b85de95604a12544478a8c3e0fe6794d",
+    "size_bytes": 74213
    }
   },
   {
@@ -750,8 +750,8 @@
    ],
    "companion": {
     "path": "figures/architecture_methods_v5.png",
-    "sha256": "e9434375b6eb734d009988850a9ad4310a94077b5d115c6ea641764754ceb80f",
-    "size_bytes": 195356
+    "sha256": "0cfe97d6ca0fccff963843e427fe673538abfece222978b271ba1948f9c6f1ff",
+    "size_bytes": 196072
    }
   },
   {
@@ -860,8 +860,8 @@
    ],
    "companion": {
     "path": "figures/designG_jury_band.png",
-    "sha256": "8310e4cc3495ecead19e335b99c24c19d9ffdfb0a950741b5137845b35d3ac94",
-    "size_bytes": 76417
+    "sha256": "bfa36b5c8046ee145c2281008c7de6d2ec208457c500db0e828884b1d6d1a3fc",
+    "size_bytes": 76598
    }
   },
   {
@@ -893,8 +893,8 @@
    ],
    "companion": {
     "path": "figures/designG_lyapunov_mu0.png",
-    "sha256": "bf85affb1e68b07300c731fa3d8791b9535ccc7e4433682885bc330fe77893a9",
-    "size_bytes": 93478
+    "sha256": "40c2f59a3d8342356184e87f91ccd13ff886af8cb7286a455ccdec9353df52ab",
+    "size_bytes": 93481
    }
   },
   {
@@ -981,8 +981,8 @@
    ],
    "companion": {
     "path": "figures/mechanism_methods_v5.png",
-    "sha256": "96de8103d0e6865b5770d140dc8e7315a2e1935c7304f9151fdfd65849f05d85",
-    "size_bytes": 284110
+    "sha256": "19477c32832e3c575f9f939e94ac78856a7b074d222861665e83de23b8116ca3",
+    "size_bytes": 284396
    }
   },
   {
@@ -992,8 +992,8 @@
    ],
    "companion": {
     "path": "figures/workflow_methods_v5.png",
-    "sha256": "97d9267cd75bdf6e3a70e61264ab0884ca6778a338cda7a2bf8e111636a5dc9d",
-    "size_bytes": 289162
+    "sha256": "c4731eae19a1aad29a8af081cf179b9d9fc1e1928c6a5d1edc7b2938223312c4",
+    "size_bytes": 288614
    }
   },
   {

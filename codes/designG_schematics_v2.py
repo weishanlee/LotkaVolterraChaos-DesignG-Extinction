@@ -329,11 +329,11 @@ def make_architecture():
 
     node(ax, 1.36, 4.86, 2.20, 1.02,
          [(r"Prey  $x$", 10.5, "bold"),
-          (r"$x'=\mu_0\,x(1-x)(1-y)$", 10, "normal"),
+          (r"$x_{n+1}=\mu_0\,x_n(1-x_n)(1-y_n)$", 10, "normal"),
           (r"self-limitation: $x(1-x)$", 8.5, "normal")], BLUE)
     node(ax, 5.14, 4.86, 2.20, 1.02,
          [(r"Predator  $y$", 10.5, "bold"),
-          (r"$y'=\nu_1\,x\,y(1-y)$", 10, "normal"),
+          (r"$y_{n+1}=\nu_1\,x_n\,y_n(1-y_n)$", 10, "normal"),
           (r"self-limitation: $y(1-y)$", 8.5, "normal")], ORANGE)
     arrow(ax, [(2.50, 5.02), (4.00, 5.02)],
           "feeds predators\n" + r"partner $x$: increasing in $x$", (3.25, 5.23), BLUE)
@@ -484,7 +484,7 @@ def make_mechanism():
          r"Jury endpoints: at $\nu_1^J$, multiplier $-1$; at $4$, $\det J=1$, multipliers $\pm i$.", 8.5)
 
     text(ax, .20, 3.23, "(b)  Five separate properties", 10.5, weight="bold")
-    text(ax, 6.24, 3.23, rf"$\nu_1^J=8\sqrt{{3}}-12\approx {JURY:.3f}$", 8.5, ha="right")
+    text(ax, 6.24, 3.23, rf"$\nu_1^J=8\sqrt{{3}}-12\approx {JURY:.4f}$", 8.5, ha="right")
     rows = [2.80, 2.25, 1.70, 1.15, .60]
     for val in [0, 4/3, JURY, 2, 4]:
         line(ax, [X(val), X(val)], [.47, 2.98], GRID, .65,
@@ -562,11 +562,11 @@ def make_workflow():
 
     node(ax, 1.79, 5.24, 2.96, .60,
          [(r"Transverse multiplier $\nu_1x$", 9.5, "bold"),
-          ("Linearised criterion", 9, "normal")], ORANGE)
+          ("Linearized criterion", 9, "normal")], ORANGE)
     node(ax, 4.83, 5.24, 2.72, .66,
          [("Jensen comparison", 9, "bold"),
           (r"$\lambda_\perp-\ln(\nu_1/2)=-\ln2$", 9, "normal")], ORANGE)
-    arrow(ax, [(1.79, 5.87), (1.79, 5.57)], "linearise", (1.28, 5.72), ORANGE)
+    arrow(ax, [(1.79, 5.87), (1.79, 5.57)], "linearize", (1.28, 5.72), ORANGE)
     arrow(ax, [(4.83, 5.87), (4.83, 5.60)], "use the moments", (4.95, 5.74), ORANGE, ha="left")
 
     node(ax, 3.25, 4.24, 5.30, .62,

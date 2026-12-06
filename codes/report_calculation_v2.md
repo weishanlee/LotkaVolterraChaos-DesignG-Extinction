@@ -1,6 +1,6 @@
 # Design-G validation report
 
-- generated: 2026-11-21T19:03:23.572936+00:00
+- generated: 2026-12-06T06:06:59.082490+00:00
 - mode: **full**   scope: ALL
 - claims file: current_claims_designG_v1.json
 - producer JSON dir: ../../repro_run/data   figure dir: ../../repro_run/figs
@@ -136,10 +136,10 @@
 | methods_clean.tex | 308,677 | -ln4 (equilibrium potential) | exclusion:symbolic_mention (arcsine_E_lnx; written symbolically here, the numeric value is checked where printed) |
 | supplementary_clean.tex | 950,954,1016,1163,1165,1167,1168,1174 | -ln4 (equilibrium potential) | exclusion:symbolic_mention (arcsine_E_lnx; written symbolically here, the numeric value is checked where printed) |
 | conclusions_clean.tex | 10,33 | -ln2 (symbolic: the Jensen gap) | exclusion:symbolic_mention (jensen_gap_mln2; written symbolically here, the numeric value is checked where printed) |
-| methods_clean.tex | 144,951 | 1.856 | claim:jury_lower_edge |
-| supplementary_clean.tex | 1387 | 1.856 | claim:jury_lower_edge |
-| methods_clean.tex | 154,155 | 1.856 / 1.85641 / 1.8564 (Jury lower edge) | claim:jury_lower_edge |
-| supplementary_clean.tex | 1518 | 1.856 / 1.85641 / 1.8564 (Jury lower edge) | claim:jury_lower_edge |
+| methods_clean.tex | 144,951 | 1.8564 | claim:jury_lower_edge |
+| supplementary_clean.tex | 1387 | 1.8564 | claim:jury_lower_edge |
+| methods_clean.tex | 154,155 | 1.85641 / 1.8564 (Jury lower edge) | claim:jury_lower_edge |
+| supplementary_clean.tex | 1518 | 1.85641 / 1.8564 (Jury lower edge) | claim:jury_lower_edge |
 | supplementary_clean.tex | 2701 | 1.85641 (Jury band lower edge predicted/computed) | claim:jury_lower_edge |
 | methods_clean.tex | 154 | 3.999995 (Jury band upper edge measured) | exclusion:closed_form_band_edge (upper edge nu1->4; measured_upper_edge reproduced by the coexistence block; anchored via jury lower edge + block completeness) |
 | supplementary_clean.tex | 1519 | 3.999995 (Jury band upper edge measured) | exclusion:closed_form_band_edge (upper edge nu1->4; measured_upper_edge reproduced by the coexistence block; anchored via jury lower edge + block completeness) |
@@ -164,7 +164,7 @@
 | supplementary_clean.tex | 1522,1524 | 1.6309 / 0.667 / 0.250 / 0.7676 (coexistence fixed point at mu0 = 4: modulus of its dominant multiplier at nu1 = 1.5, where it is unstable; its coordinates (x*, y*) and its dominant modulus at nu1 = 2) | exclusion:frozen_verification_record (designG_dynamics_v4_values.json coexistence.per_nu1: eig_abs_max at 1.50 and at 2.00; x_star and y_star at 2.00, with x* = mu0/(mu0+nu1); closed-form-verified; block-covered) |
 | supplementary_clean.tex | 2698,2699,2700 | 1.249e-16/1.6653e-16 (FP residual, tr/det J err) | exclusion:diagnostic_error_bar (coexistence FP residual & trace/det closed-form error; DYN coexistence block; block-covered) |
 | supplementary_clean.tex | 2704,2707,2710 | 9.9998e-251/9.9955e-251/9.9965e-251 (predator value at the stop step -> numerical floor) | exclusion:frozen_verification_record (global_telescoping predator underflow diagnostic; DYN global_telescoping block; block-covered) |
-| supplementary_clean.tex | 2507 | -0.64 (ln(nu1/4) at nu1=2.1, lyapunov_mu0 figure) | exclusion:closed_form_figure_value (closed form ln(2.1/4) on the M0 Lyapunov figure; = lambda_perp theory at nu1=2.1) |
+| supplementary_clean.tex | 2507 | -0.6444 (ln(nu1/4) at nu1=2.1, lyapunov_mu0 figure) | exclusion:closed_form_figure_value (closed form ln(2.1/4) on the M0 Lyapunov figure; = lambda_perp theory at nu1=2.1) |
 | supplementary_clean.tex | 47,175 | 3.5699456 (Feigenbaum logistic accumulation point) | exclusion:literature_constant (Feigenbaum period-doubling accumulation; not a Design-G measured output) |
 | supplementary_clean.tex | 1596 | -1.386291 (I(4) arcsine quadrature) | claim:arcsine_E_lnx (I(4)=E_mu4[ln x]=-ln4; same quadrature value) |
 | resultsAndDiscussions_clean.tex | 18,28,90 | 1e-3 (Design-G bifurcation & QP FIGURE parameters: nu1=2.1 coincident collapse, mu0=3.5 circle, y0=1e-3 seed, mu0 ranges; the row's other values moved to the appendix with the restructuring) | exclusion:figure_input_parameter (Design-G extinction-bifurcation / quasiperiodic figure INPUT parameters mu0,nu1,y0 axis ranges -- not measured claims) |
@@ -174,8 +174,8 @@
 | resultsAndDiscussions_clean.tex | 60 | 3.96 (plotted mu0-sweep detector: chaos onset = extinction onset, nu1=2.1; 0.01 grid, rounded to the nearest double) | claim:sweep_chaos_onset_nu1_2p1 + claim:sweep_ext_onset_nu1_2p1 |
 | resultsAndDiscussions_clean.tex | 36,60 | 3.96 (plotted mu0-sweep detector: chaos onset = extinction onset, nu1=2.1; detector grid of step one hundredth, rounded to the nearest double) | claim:sweep_chaos_onset_nu1_2p1 + claim:sweep_ext_onset_nu1_2p1 |
 | resultsAndDiscussions_clean.tex | 36,60 | 3.96 (sustained-chaos onset that the onset ensemble finds for the plotted seed at the coarsest grid resolution) | claim:ons_seed0_sustained_0p01 (direct value check, 2026-10-18; the ensemble file is a validator producer) |
-| methods_clean.tex | 793 | -4.556 (second-derivative bound -41/9 of H) | exclusion:closed_form_constant (-41/9 = -4.5556) |
-| supplementary_clean.tex | 1274 | -4.556 (second-derivative bound -41/9 of H) | exclusion:closed_form_constant (-41/9 = -4.5556) |
+| methods_clean.tex | 793 | -4.5556 (second-derivative bound -41/9 of H) | exclusion:closed_form_constant (-41/9 = -4.5556) |
+| supplementary_clean.tex | 1274 | -4.5556 (second-derivative bound -41/9 of H) | exclusion:closed_form_constant (-41/9 = -4.5556) |
 | supplementary_clean.tex | 2662,2777 | -4.5556 (second-derivative bound -41/9 of H) | exclusion:closed_form_constant (-41/9) |
 | resultsAndDiscussions_clean.tex | 10 | 50000 / 5000 / 75000 / 1e-14 (Benettin protocol: retained iterates, acceptance window, burn-in, and the distance from x = 0 or x = 1 below which a trajectory is discarded) | exclusion:protocol_parameter (lambda_hat n_keep / window / n_burn and the endpoint guard 1e-14 of designG_dynamics_v4.py) |
 | supplementary_clean.tex | 1047,1062,1064 | -1.38635 (on-support equilibrium-potential quadrature at r=0.5; departure 5.6e-5 from -ln 4) | exclusion:regression_covered (designG_ergodic_quadrature_v2_values.json equilibrium_measure.on_support; reproduce (A)) |
@@ -194,7 +194,7 @@
 | supplementary_clean.tex | 2695 | -0.133531 (predicted ln(3.5/4)) | exclusion:closed_form_constant |
 | supplementary_clean.tex | 2760,2761,2762,2763,2764,2765,2766,2767,2768,2769,2770 | 0.00 / 0.10 / 0.20 / 0.30 / 0.40 / 0.50 / 0.60 / 0.70 / 0.80 / 0.90 / 1.00 (the eleven abscissae r on the support [0, 1] of the equilibrium-potential rows of Table S10) | exclusion:protocol_parameter (table abscissae: the r values of the validation_table rows 'int ln\|x-r\| dmu4' of designG_ergodic_quadrature_v2_values.json) |
 | supplementary_clean.tex | 2771 | 1.1102e-16 (recorded absolute error of the off-support potential row at r = 1.2 of Table S10: machine precision) | exclusion:regression_covered (designG_ergodic_quadrature_v2_values.json validation_table abs_err of the off-support potential row at r = 1.2; reproduce (A)) |
-| supplementary_clean.tex | 2329,2559 | 1.856 (Jury lower edge, 3-decimal form) | claim:jury_lower_edge |
+| supplementary_clean.tex | 2329,2559 | 1.8564 (Jury lower edge) | claim:jury_lower_edge |
 | supplementary_clean.tex | 2677,2678,2679,2680,2681,2682,2683,2684,2685,2686,2687,2688,2689,2690,2697,2704,2705,2707,2708,2710,2711,2774,2776,2777,2778,2779,2784 | 1e-9 / 1e-6 / 1e-12 (tolerance column of Tables S9 and S10) | exclusion:protocol_parameter (PASS/FAIL tolerances of the validation_table rows of designG_dynamics_v4_values.json and designG_ergodic_quadrature_v2_values.json) |
 | methods_clean.tex | 332 | 128 / 125 / 118 (Benettin launches, non-collapsed, accepted) | claim:lambda_hat_n_trajectories + claim:lambda_hat_n_noncollapsed + claim:lambda_hat_n_accepted |
 | supplementary_clean.tex | 1271 | 0.7500 (x* = 3/4, the sub-action maximiser) | exclusion:closed_form_constant (3/4) |
@@ -203,8 +203,8 @@
 | supplementary_clean.tex | 1279 | 8799 / 130485 (interior periodic orbits and periodic points of period <= 16) | exclusion:regression_covered (designG_ergodic_quadrature_v2_values.json periodic_enumeration; reproduce (A)) |
 | supplementary_clean.tex | 2780,2781 | 8799 / 130485 (interior periodic orbits and periodic points of period <= 16) | exclusion:regression_covered (designG_ergodic_quadrature_v2_values.json periodic_enumeration; reproduce (A)) |
 | supplementary_clean.tex | 1351 | 3600 (60 x 60 deterministic initial-condition grid) | exclusion:protocol_parameter (n_total of the extinction-fraction grid) |
-| methods_clean.tex | 654,659 | 2.773 / 2.520 (4*3^(-1/3) and 4^(2/3)) | exclusion:closed_form_constant (invasion-exponent thresholds of prop:controls / lem:meanvar) |
-| resultsAndDiscussions_clean.tex | 116 | 2.773 / ... (4*3^(-1/3) and 4^(2/3)) | exclusion:closed_form_constant (invasion-exponent thresholds of prop:controls / lem:meanvar) |
+| methods_clean.tex | 654,659 | 2.7734 / 2.5198 (4*3^(-1/3) and 4^(2/3)) | exclusion:closed_form_constant (invasion-exponent thresholds of prop:controls / lem:meanvar) |
+| resultsAndDiscussions_clean.tex | 116 | 2.7734 / ... (4*3^(-1/3) and 4^(2/3)) | exclusion:closed_form_constant (invasion-exponent thresholds of prop:controls / lem:meanvar) |
 | methods_clean.tex | 344,357,416,437,439,442,444,446 | 3240 / 384 / 1536 / 108 / 107 / ... (integer constants of thm:basin-positive and cor:rare-predator; the row's other values moved to the appendix with the restructuring) | exclusion:closed_form_constant (c0 < 1/3240, D < 1/384, c0 <= ln(4/nu1)/1536, 1/768, 1/135 + 1/540 = 1/108, 1/107, eta < min/1000) |
 | supplementary_clean.tex | 2202,2246,2260,2307,2326,2379,2565,2625 | 1e3 (terminal window of the terminal-persistence count: W(H) = min(10^3, H/2) iterates, equal to 10^3 at the nominal horizon) | exclusion:protocol_parameter (designG_dynamics_v4.py: the terminal window min(_EXT_TAIL, H/2) with _EXT_TAIL = 1000) |
 | methods_clean.tex | 605,615,683,692 | 1.789 / 2.7734 / 2.5198 / -0.182 (4/sqrt5, 4*3^(-1/3), 4^(2/3), ln(2.1*4^(-2/3))) | exclusion:closed_form_constant (invasion-exponent laws, prop:controls / lem:meanvar) |
@@ -293,8 +293,8 @@
 | resultsAndDiscussions_clean.tex | 138,141 | 1e5 (exact-orbit horizon N = 10^5 of Figure 12) | exclusion:protocol_parameter (horizon of the exact-orbit running rate in Figure 12) |
 | supplementary_clean.tex | 2543 | 1e5 (exact-orbit horizon N = 10^5 of Figure 12) | exclusion:protocol_parameter (horizon of the exact-orbit running rate in Figure 12) |
 | resultsAndDiscussions_clean.tex | 122 | 1e-4 / 1e-5 (heights at which the Lyapunov--Perron iteration of Figure 5 stops converging) | exclusion:protocol_observation (convergence edge of the floating-point leaf computation; not an estimate of c_0) |
-| resultsAndDiscussions_clean.tex | 142 | -0.644 (closed form ln(2.1/4) drawn in Figure 12) | exclusion:closed_form_figure_value (closed form ln(nu1/4) at nu1=2.1, the limit shown in Figure 12) |
-| resultsAndDiscussions_clean.tex | 142 | -0.288 (closed form ln(3/4), the almost-everywhere value printed in the running-rate figure's caption) | exclusion:closed_form_figure_value (closed form ln(nu1/4) at nu1=3, the limit shown in the running-rate figure) |
+| resultsAndDiscussions_clean.tex | 142 | -0.6444 (closed form ln(2.1/4) drawn in Figure 12) | exclusion:closed_form_figure_value (closed form ln(nu1/4) at nu1=2.1, the limit shown in Figure 12) |
+| resultsAndDiscussions_clean.tex | 142 | -0.2877 (closed form ln(3/4), the almost-everywhere value printed in the running-rate figure's caption) | exclusion:closed_form_figure_value (closed form ln(nu1/4) at nu1=3, the limit shown in the running-rate figure) |
 | methods_clean.tex | 489 | 107 (the bound 1/107 of cor:rare-predator, drawn as the band of Figure 5(b)) | exclusion:closed_form_constant (the corollary's tracking bound 1/107) |
 | supplementary_clean.tex | 6,1731,2661,2741 | 0.09 / 0.37 / 0.46 / 0.19 / 0.36 / 0.36 / 0.35 / 0.39 (column widths of the Supplement's tables as fractions of the line width; layout, not a quantity) | exclusion:not_a_quantity (LaTeX column widths of tab:correspondence, tab:prior-comparison and the two closed-form consistency tables) |
 | methods_clean.tex | 483 | -425 (psi_2, nu1=2.1, Figure 5(a)) | claim:leaf_psi2_nu1_2p1 |

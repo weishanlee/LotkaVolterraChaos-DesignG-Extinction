@@ -2823,7 +2823,7 @@ def make_figures(rec: Dict[str, object], figdir: str) -> List[str]:
         ax.axvspan(jb["lower_edge_closed_form"], jb["upper_edge_closed_form"], color="tab:green", alpha=0.12,
                    label=r"fixed point a hyperbolic sink (strict Jury band)")
         ax.axvline(jb["lower_edge_closed_form"], color="tab:green", ls="--", lw=1.0,
-                   label=r"$\nu_1^J=8\sqrt{3}-12\approx1.856$")
+                   label=r"$\nu_1^J=8\sqrt{3}-12\approx1.8564$")
         ax.axvline(4.0 / 3.0, color="tab:purple", ls=":", lw=1.0,
                    label=r"$\nu_1=4/3$: fixed point enters the square ($y^*=0$)")
         ax.axvline(46.0 / 25.0, color="tab:red", ls="-.", lw=1.0,

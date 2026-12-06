@@ -766,7 +766,7 @@ def main():
     axL.plot(gl, lams[:, 1], "r-", lw=0.9, label=r"$\lambda_\perp=\langle\ln(\nu_1 x)\rangle$ (transverse / predator)")
     axL.axhline(0.0, color="k", lw=0.5)
     axL.axhline(np.log(NU1 / 4.0), color="r", ls=":", lw=0.8,
-                label=r"$\ln(\nu_1/4)=%.3f$ at $\mu_0{=}4$" % np.log(NU1 / 4.0))
+                label=r"$\ln(\nu_1/4)=%.4f$ at $\mu_0{=}4$" % np.log(NU1 / 4.0))
     axL.set_xlabel(r"$\mu_0$", size=12); axL.set_ylabel(r"$\lambda$", size=12)
     axL.set_ylim(-1.5, 1.0); axL.grid(True, alpha=0.3); axL.legend(fontsize=9, loc="upper left")   # no curve passes there
     axL.set_title(rf"Exponents on $\mathcal{{M}}_0$ at $\nu_1={NU1:g}$: prey $\lambda_\parallel$ and the on-axis rare-invader rate $\lambda_\perp$ "
