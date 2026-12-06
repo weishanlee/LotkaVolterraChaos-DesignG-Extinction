@@ -1571,7 +1571,7 @@ def test_reproducer_field_rule_for_the_noise_floor_diagnostic():
         assert r._close(v, v, 1e-6, 1e-9)
         assert not r.leaf_ok(fn, "/nu1_3/contraction_max", v, v, 1e-6, 1e-9)[0], v
     assert r.field_rule(fn, "/nu1_3/nested/contraction_max") is None
-    assert r.field_rule("designG_bifurcation_values.json", "/nu1_3/contraction_max") is None
+    assert r.field_rule("designG_extinction_bif_values.json", "/nu1_3/contraction_max") is None
     leaves = {}
     r._walk_numeric(json.load(open(os.path.join(_CODES_DIR, "data", "designG", fn))), "", leaves)
     assert sorted(k for k in leaves if r.field_rule(fn, k)) == ["/nu1_2.1/contraction_max", "/nu1_3/contraction_max"]

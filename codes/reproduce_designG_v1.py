@@ -3,7 +3,7 @@
 
 Reproducibility check for the Design-G numbers.  It takes a
 directory of FRESHLY REGENERATED producer JSON (written by run_designG_figs.sh and
-designG_quasiperiodic_v2.py: the nine result files of the eight producers listed in PRODUCERS below) and the
+designG_quasiperiodic_v2.py: the eight result files of the eight producers listed in PRODUCERS below) and the
 SHIPPED reference producer JSON. Four checks decide the exit status -- (A) the numeric leaves and (A') the
 boolean leaves outside the volatile keys (VOLATILE_KEYS below: provenance blocks, times, host and path
 fields, run times), (B) the frozen entries that resolve directly, (D) the essential success flags -- and a
@@ -77,8 +77,6 @@ import sys
 from typing import Any, Dict, List, Optional, Tuple
 
 PRODUCERS = (
-    # v4 supersedes v3 (terminal persistence); v3's values JSON is archived under
-    # data/designG/superseded/ and is deliberately NOT a producer any more.
     "designG_dynamics_v4_values.json",
     "designG_quasiperiodic_v2_values.json",
     "designG_ergodic_quadrature_v2_values.json",
@@ -89,7 +87,6 @@ PRODUCERS = (
     "designG_invasion_exponents_v1_values.json",
     # added 2026-10-21: the stable-leaf / matched-product illustration (deterministic, NumPy only).
     "designG_stable_leaf_v1_values.json",
-    "designG_bifurcation_values.json",
     "designG_extinction_bif_values.json",
     # added 2026-10-18: the exact two-cycle certificate and its
     # numerical observations (basin fraction at nu1 = 46/25, nu1 scan).

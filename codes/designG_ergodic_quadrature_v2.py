@@ -373,7 +373,7 @@ def check_subaction(n_grid: int) -> Tuple[List["Check"], Dict[str, object]]:
     # max(0, max H'') -- a CLIPPED VIOLATION RESIDUAL, whose 0 means "no violation
     # found". The actual maximum is attained at the right endpoint,
     #     H''(x) = -1/x^2 - 32/9,   max_{(0,1]} H'' = H''(1) = -1 - 32/9 = -41/9 ~ -4.5556,
-    # which Section 5 and Section S7 already quote correctly as <= -4.556. The table row was the
+    # which Section 5 and Section S7 already quote correctly as <= -41/9 ~ -4.5556. The table row was the
     # only place that said 0, and it said it because it was named after the quantity we
     # wanted rather than the one it computed. The honest value was even already in the
     # record beside it, as `Hpp_max`. Split into: (1) the violation residual, under its

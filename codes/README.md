@@ -9,7 +9,7 @@ and the ergodic-quadrature checks of the Supplementary Material (arcsine moments
 quasiperiodic illustration at mu0 = 3.5 (Figures 13 and 14 of Section 6: phase portraits and spectrum; the U5
 invariant-circle diagnostics of Supplementary Section S10). Three validated blocks are retained from earlier
 versions without a figure in the manuscript: the finite-amplitude decay diagnostic and the exact-skew block
-(the validator's completeness gate still requires their two PNGs; the exact-skew numbers are those of Table S4),
+(the exact-skew numbers are those of Table S4),
 and the family-unification block, which has no quotation in the manuscript. All of these are numerical
 consistency checks, not proofs.
 
@@ -35,8 +35,7 @@ matplotlib 3.9.2.
 ## Contents
 
 Producers (each writes a values JSON `<script name>_values.json` and its figures, except where a comment says
-otherwise; `designG_bifurcation_v2.py` writes `designG_extinction_bif_values.json` and
-`designG_bifurcation_values.json`):
+otherwise; `designG_bifurcation_v2.py` writes `designG_extinction_bif_values.json`):
 
     designG_dynamics_v4.py            # U1-U4: lambda_perp=ln(nu1/4), TERMINAL extinction fractions,
                                       #        coexistence/Jury band, sensitivity, finite-amp, exact-skew
@@ -57,9 +56,6 @@ otherwise; `designG_bifurcation_v2.py` writes `designG_extinction_bif_values.jso
                                       #        (mu0, nu1) = (4, 46/25) [prop:two-cycle] + numerical basin fraction
                                       #        and nu1 scan (standard library for the certificate; numpy for the scan);
                                       #        writes designG_period_two_certificate_v1.json, no figure
-    designG_dynamics_v3.py            # SUPERSEDED first-passage producer, kept as the record of what was computed
-                                      #        for the July 2026 version of the manuscript; not run by run_designG_figs.sh and not to be
-                                      #        used to reproduce this paper (its output: data/designG/superseded/)
     (the retired designG_bifurcation_v1.py and the former Neimark--Sacker producer are
      no longer shipped: the latter carried an externally supplied normal-form coefficient
      that the manuscript does not use or claim)
@@ -105,14 +101,14 @@ SHA-256, and an edited literal is refused).
 rather than hard-coding names, so that file must be **sourced with export** first;
 without it the tests abort with `DYN not exported` (`validate_designG_v1.py` reads its own
 `DESIGNG_*` variables, listed below, and, for the quasiperiodic source file, `LATEST_QP_VALUES` of the
-bindings when `DESIGNG_QP_SOURCE` is unset). Eleven of the 75 tests run the validator or its
+bindings when `DESIGNG_QP_SOURCE` is unset). Eleven of the 71 tests run the validator or its
 quotation check and read the manuscript's seven `*_clean.tex` section files in the bundle root
-(see "I/O contract" below): with these files there all 75 pass; without them those eleven fail
-and the other 64 pass. From the bundle root:
+(see "I/O contract" below): with these files there all 71 pass; without them those eleven fail
+and the other 60 pass. From the bundle root:
 
     set -a; source codes/.designg_bindings.sh; set +a
     python3 -m pytest codes/test_designG_v4.py codes/test_designG_bifurcation.py codes/test_designG_invasion_exponents.py codes/test_designG_stable_leaf.py -q
-                                                      # 75 passed (38 + 25 + 4 + 8), ~5 min, CPU only
+                                                      # 71 passed (38 + 21 + 4 + 8), ~5 min, CPU only
 
 The bindings hold paths that begin with `codes/`, so they resolve from the bundle root only; from
 inside `codes/` run the two commands in a subshell,
@@ -380,17 +376,14 @@ Step (a) reads the outputs of the producer step. Run instead on the shipped `dat
 reference (`DESIGNG_VALIDATE_IN=data/designG DESIGNG_VALIDATE_FIGDIR=../figures`, with no producer
 step before it), the validator prints `structural=FAIL readiness=FAIL strict=on` (exit 1). The
 `manifest` gate fails because no producer run preceded it: the manifest is written by a producer
-run. Where `../figures` holds the manuscript's figures only, the `completeness` gate fails as well,
-since `designG_lambda_convergence.png` and `designG_exact_skew.png`, two figures the producer draws
-and the manuscript does not use, are then absent; the `figures/` directory of the companion
-repository holds both, and there `completeness` reports OK. The other gates report OK (given the
+run. The other gates report OK (given the
 `*_clean.tex` files), and none of the 98 checks fails (67 PASS and 31 OK_NONBLOCKING).
 
 `reproduce_designG_v1.py` checks four things and reports a fifth: (A) a deterministic
 regression -- every numeric leaf, outside the volatile keys (provenance blocks, times, host and
-path fields, the run times `wall_s`; `VOLATILE_KEYS` in the script), of each regenerated producer JSON (the nine result
+path fields, the run times `wall_s`; `VOLATILE_KEYS` in the script), of each regenerated producer JSON (the eight result
 files of the manuscript figures and data: dynamics, quasiperiodic, ergodic quadrature,
-onset ensemble, invasion exponents, the mu0-sweep onset file and the nu1-sweep window file, the stable-leaf
+onset ensemble, invasion exponents, the mu0-sweep onset file, the stable-leaf
 illustration, and the two-cycle certificate) matches the shipped `data/designG/` reference within tolerance
 (`rtol=1e-6`, `atol=1e-9`; the pass is not a claim of bitwise identity), with one stated
 exception: `designG_stable_leaf_v1_values.json:/nu1_*/contraction_max`, the largest observed ratio
@@ -509,9 +502,8 @@ the manuscript uses are byte-identical to those in `../figures`; the fourth, `de
 initial conditions, `data/designG/ics/`, again: its two `.npy` arrays are byte-identical to those
 they replaced, and its two `.json` descriptions differ from theirs only in `written_utc`, which
 read 2026-10-17T16:44:08.873241 (`ic.runif`) and 2026-10-17T16:44:08.875720 (`ic.rlogy`) and now
-read 2026-11-12T14:23:12.027586 and 2026-11-12T14:23:29.172145. The superseded
-`designG_dynamics_v3.py` ended its note with the same sentence and now reads the same way; its
-archived output in `data/designG/superseded/` was not regenerated and keeps the earlier sentence. On 2026-11-14 the provenance entry `round` was removed from the four values files that carried it (this file, the ergodic and the quasiperiodic values file and that archived output), one line each; no other byte changed, and no file was regenerated for it. On the same day two note strings of this file were changed by hand to read as `designG_dynamics_v4.py` now writes them (lines 191 and 2318: `legacy_first_passage_note`, which now gives the terminal fraction that Remark S12.1 of the Supplement prints at nu1 = 2, and the note of the check "overall max y (nu1<=4) <= 1"), and that archived output was changed by hand to what `designG_dynamics_v3.py` now writes (the note of the same check; the two entries `spec_figure_nu1_2` and `spec_figure_note` deleted, two lines: they held a figure that the manuscript does not print, not a result of the run); no computed value changed, and no file was regenerated for it. Four other note strings of this file were also changed by hand to read as `designG_dynamics_v4.py` writes them: `legacy_first_passage_note` (it calls 0.2269 and 0.2294 fractions and gives their counts, 817 and 826 of 3600), and the notes of the three checks "extinction fraction small" (they state the criterion measured, y < 0.001 over the last 1000 of 20000 iterates); no computed value changed, and no file was regenerated for it.
+read 2026-11-12T14:23:12.027586 and 2026-11-12T14:23:29.172145.
+On 2026-11-14 the provenance entry `round` was removed from the values files of this bundle that carried it (this file, the ergodic and the quasiperiodic values file), one line each; no other byte changed, and no file was regenerated for it. On the same day two note strings of this file were changed by hand to read as `designG_dynamics_v4.py` now writes them (lines 191 and 2318: `legacy_first_passage_note`, which now gives the terminal fraction that Remark S12.1 of the Supplement prints at nu1 = 2, and the note of the check "overall max y (nu1<=4) <= 1"); no computed value changed, and no file was regenerated for it. Four other note strings of this file were also changed by hand to read as `designG_dynamics_v4.py` writes them: `legacy_first_passage_note` (it calls 0.2269 and 0.2294 fractions and gives their counts, 817 and 826 of 3600), and the notes of the three checks "extinction fraction small" (they state the criterion measured, y < 0.001 over the last 1000 of 20000 iterates); no computed value changed, and no file was regenerated for it.
 
 `designG_ergodic_quadrature_v2_values.json` was regenerated on 2026-11-12 (UTC) as well, after the
 producer's `provenance.honesty` note was made to say what the note it prints says. It read
@@ -559,7 +551,7 @@ iteration does not converge is refused (RuntimeError) and never plotted; the rec
 successive changes are observations, not a certificate that the operator contracts. The
 finite-time decay rates are finite Birkhoff averages at this base point (after 40 steps -0.839
 and -0.482; -0.638 and -0.281 at N = 1e5), compared with the almost-everywhere limit ln(nu1/4)
-(-0.644 and -0.288); the genericity of the base point, and the convergence of its averages to
+(-0.6444 and -0.2877); the genericity of the base point, and the convergence of its averages to
 that limit, are not established.
 
 ## Figures only

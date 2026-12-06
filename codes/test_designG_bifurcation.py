@@ -1,14 +1,10 @@
 """Regression + sanity tests for the SHIPPED Design-G bifurcation generator.
 
-As of 2026-07-02 every Design-G bifurcation figure is produced by the single script
-designG_bifurcation_v2.py (the nu1-sweep diagnostics were folded in from the now-retired
-designG_bifurcation_v1.py), so this suite imports only v2. The two test families below keep their
-historical v1/v2 names but both now exercise functions that live in v2:
+Every Design-G bifurcation figure is produced by the single script designG_bifurcation_v2.py, so this
+suite imports only v2:
   * test_v2_* -- the paper's mu0-sweep extinction route (Figure 10 in v30, three panels since 2026-11-08; Figure 3 in v29, Figure 15 in v19, Figure 14 in v18; the number has moved with revisions)
     (sweep_mu0_xy / lyap_max / m0_lyapunov / detect_onsets). This is the
     load-bearing "prey chaos onset = predator extinction" generator.
-  * test_v1_* -- the nu1-sweep generator across the unit-circle locus (lyapunov_spectrum / fp_seed),
-    which produces designG_bifurcation_nu1.png and designG_lyapunov_nu1.png.
 
 Run in the bundle's codes directory: python -m pytest test_designG_bifurcation.py -q (README.md gives the full command).
 """
@@ -74,36 +70,6 @@ def test_v2_coexistence_below_onset():
     _, _, Y = bif2.sweep_mu0_xy(np.array([2.5]), 2.1, 0.2, 1e-3, bif2.N_BURN, bif2.N_KEEP)
     assert Y.size > 0 and Y.max() > bif2.Y_EXT, \
         f"predator must survive below onset (y_max={Y.max() if Y.size else 0.0})"
-
-# ---------------------------------------------------------------------------
-# v1: the shipped nu1-sweep generator (designG_bifurcation_nu1.png); observational checks only
-# ---------------------------------------------------------------------------
-
-def test_v1_logistic_lyapunov_at_mu4():
-    # On M0 (y=0) the map reduces to the logistic x->mu0 x(1-x); at mu0=4, lambda_max=ln2.
-    lam = bif2.lyapunov_spectrum(0.2, 0.0, 4.0, 3.9, n_burn=2000, n_iter=20000)
-    assert abs(max(lam) - np.log(2.0)) < 0.02, f"logistic mu0=4 lambda_max={max(lam)} != ln2"
-
-def test_v1_band_not_chaotic():
-    # Just above the unit-circle locus at mu0=3 (nu1=6 -> 6.2) the attractor observed is the large
-    # invariant ring: lambda_max ~ 0 (quasiperiodic) or < 0 (phase-locked), never > 0 (chaos).
-    lam = bif2.lyapunov_spectrum(*bif2.fp_seed(3.0, 6.2), 3.0, 6.2, n_burn=75000, n_iter=20000)
-    assert not np.isnan(lam).any(), "ring orbit must stay bounded at nu1=6.2"
-    assert max(lam) < 5e-3, f"ring must be non-chaotic, got lambda_max={max(lam)}"
-
-def test_v1_focus_below_ns_lambda_negative():
-    lam = bif2.lyapunov_spectrum(*bif2.fp_seed(3.0, 5.8), 3.0, 5.8, n_burn=75000, n_iter=20000)
-    assert max(lam) < -1e-3, f"stable focus should have lambda_max<0, got {max(lam)}"
-
-def test_v1_mu0_3p5_band_quasiperiodic():
-    # At mu0=3.5, just above the unit-circle locus 14/3 (nu1=4.76), the attractor observed is a
-    # quasiperiodic circle => lambda_max ~ 0 (not chaotic, not a stable focus). This is an
-    # observation; no criticality classification is asserted.
-    lam = bif2.lyapunov_spectrum(*bif2.fp_seed(3.5, 4.76), 3.5, 4.76, n_burn=75000, n_iter=20000)
-    assert not np.isnan(lam).any(), "ring must stay bounded at nu1=4.76"
-    assert abs(max(lam)) < 5e-3, f"quasiperiodic lambda_max should be ~0, got {max(lam)}"
-
-
 
 # ---------------------------------------------------------------------------
 # 2026-10-18: zero-derivative propagation; periodic windows
@@ -346,10 +312,8 @@ def test_fig10_no_room_at_the_onset_is_refused_by_main(tmp_path, monkeypatch, ca
     fig10.write_bytes(b"the figure already in the manuscript")
     assert bif2.main() == 1
     assert fig10.read_bytes() == b"the figure already in the manuscript"
-    assert sorted(os.listdir(tmp_path / "figures")) == sorted(
-        ["designG_bifurcation_mu0.png", "designG_lyapunov_mu0.png", "designG_bifurcation_mu0_M0logistic.png",
-         "designG_lyapunov_mu0_M0logistic.png", "designG_bifurcation_nu1.png", "designG_lyapunov_nu1.png"])
-    assert sorted(os.listdir(tmp_path / "data")) == ["designG_bifurcation_values.json", "designG_extinction_bif_values.json"]
+    assert sorted(os.listdir(tmp_path / "figures")) == ["designG_bifurcation_mu0.png", "designG_lyapunov_mu0.png"]
+    assert sorted(os.listdir(tmp_path / "data")) == ["designG_extinction_bif_values.json"]
     text = capsys.readouterr().out
     assert "Figure 10 layout check: 1 violation(s)" in text and "  - no room for the insets" in text
     assert "NOT written" in text

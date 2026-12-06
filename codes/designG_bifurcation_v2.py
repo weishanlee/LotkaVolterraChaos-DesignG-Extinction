@@ -32,22 +32,15 @@ theorem of the manuscript. No period-doubling cascade is visible while the preda
 Replaces the old single-panel designG_bifurcation_mu0.png (which seeded y0=0 and so could only
 show the prey logistic cascade on M0={y=0}).
 
-FOLDED (2026-07-02): the nu1-sweep diagnostics from the now-retired designG_bifurcation_v1.py
-have been folded into this script, so this SINGLE script now produces ALL Design-G bifurcation
-figures -- the mu0 extinction pair (designG_bifurcation_mu0.png + designG_lyapunov_mu0.png), the
-nu1-sweep pair across the coexistence equilibrium's unit-circle locus nu1 = 2 mu0/(mu0-2)
-(designG_bifurcation_nu1.png + designG_lyapunov_nu1.png; purely observational -- no normal-form
-coefficient or criticality classification is computed or claimed, see the manuscript's
-Proposition prop:ns-locus and its stated limitation), and the M0-logistic diagnostic pair
-(designG_bifurcation_mu0_M0logistic.png + designG_lyapunov_mu0_M0logistic.png), plus both JSONs
-(designG_extinction_bif_values.json + designG_bifurcation_values.json).
+OUTPUTS: the mu0 extinction pair of the manuscript, designG_bifurcation_mu0.png (Figure 10) and
+designG_lyapunov_mu0.png (Figure S3), and their values, designG_extinction_bif_values.json.
 
 It also regenerates the companion transverse-exponent figure designG_lyapunov_mu0.png at the SAME
 nu1, so the pair is coherent: lambda_perp=<ln(nu1 x)> on M0 is negative on the fixed-point branch
 below mu0 = 21/11 ~ 1.909, positive from there through the periodic cascade and much of the chaotic
 range, and of both signs at high mu0: negative inside the period-three window (e.g. -0.12 at
 mu0 = 3.83), positive where the threshold nu1*(mu0) lies below nu1 (for example at mu0 = 3.9), and
-negative again towards mu0 = 4, where it equals the closed form ln(nu1/4) ~ -0.64, the
+negative again towards mu0 = 4, where it equals the closed form ln(nu1/4) ~ -0.6444, the
 exponent that forbids a rare predator from invading the fully chaotic prey.
 
 Map (Design-G):  x' = mu0 x (1-x)(1-y),   y' = nu1 x y (1-y).
@@ -57,7 +50,7 @@ old-paper reference Extinction_LogisticMap.png.
 WHY nu1=2.1 (STRICTLY inside the OPEN chaos-driven band 2<nu1<4 -- nu1=2 is the EXCLUDED
 endpoint): at nu1=2.1, mu0=4 the arithmetic-mean multiplier nu1<x> = 2.1 * 1/2 = 1.05 > 1, so
 a mean-field reading would let the predator grow; the chaotic spread drives the geometric mean
-nu1/4 = 0.525 < 1 (lambda_perp = ln(2.1/4) = -0.644), so the extinction is unambiguously the work
+nu1/4 = 0.525 < 1 (lambda_perp = ln(2.1/4) = -0.6444), so the extinction is unambiguously the work
 of the Jensen / chaotic-spread penalty, not a mean deficit -- genuinely chaos-driven. This seed's
 sustained onset is 3.96 / 3.955 / 3.958 at the three ensemble resolutions (see the head of this
 docstring; the ensemble median over its 22 seeds with an onset is 3.96); the chaotic band up to 4.0 is visible. nu1=2.1 is the
@@ -275,71 +268,6 @@ def detect_onsets(nu1, x0, y0):
         if below[i] and below[i:].all():
             ext_onset = float(gl[i]); break
     return chaos_onset, ext_onset
-
-
-# --- nu1-sweep diagnostics folded in from designG_bifurcation_v1 (retired 2026-07-02); observational only ---
-def designG_step(x, y, mu0, nu1):
-    return mu0*x*(1.0-x)*(1.0-y), nu1*x*y*(1.0-y)
-def jacobian(x, y, mu0, nu1):
-    return np.array([[mu0*(1-2*x)*(1-y), -mu0*x*(1-x)],
-                     [nu1*y*(1-y),        nu1*x*(1-2*y)]])
-def coexistence_fixed_point(mu0, nu1):
-    return mu0/(mu0+nu1), 1.0 - 1.0/mu0 - 1.0/nu1
-def fp_seed(mu0, nu1):
-    x, y = coexistence_fixed_point(mu0, nu1); return x+1e-3, y+1e-3
-
-def in_box(x, y): return (0.0 <= x <= 1.0) and (0.0 <= y <= 1.0)
-
-def lyapunov_spectrum(x0, y0, mu0, nu1, n_burn=N_BURN, n_iter=20000):
-    """Benettin/QR Lyapunov spectrum [lambda1, lambda2] of the 2-D map."""
-    x, y = x0, y0
-    for _ in range(n_burn):
-        x, y = designG_step(x, y, mu0, nu1)
-        if not in_box(x, y): return np.array([np.nan, np.nan])
-    Q = np.eye(2); s = np.zeros(2)
-    for _ in range(n_iter):
-        Z = jacobian(x, y, mu0, nu1) @ Q
-        Q, R = np.linalg.qr(Z)
-        d = np.sign(np.diag(R)); d[d == 0] = 1.0
-        Q = Q*d; s += np.log(np.abs(np.diag(R)*d))
-        x, y = designG_step(x, y, mu0, nu1)
-        if not in_box(x, y): return np.array([np.nan, np.nan])
-    return s/n_iter
-
-def bifurcation_points(param_name, params, fixed, x0, y0, n_burn=N_BURN, n_keep=400):
-    """Post-burn-in x samples. param_name in {'mu0','nu1'} (the other is `fixed`)."""
-    P, X = [], []
-    for p in params:
-        mu0, nu1 = (p, fixed) if param_name == "mu0" else (fixed, p)
-        x, y = x0, y0; ok = True
-        for _ in range(n_burn):
-            x, y = designG_step(x, y, mu0, nu1)
-            if not in_box(x, y): ok = False; break
-        if not ok: continue
-        for _ in range(n_keep):
-            x, y = designG_step(x, y, mu0, nu1)
-            if not in_box(x, y): break
-            P.append(p); X.append(x)
-    return np.array(P), np.array(X)
-
-def nu1_sweep(mu0, nu1_grid, n_keep=400):
-    """Forward nu1-sweep at fixed mu0, each nu1 seeded from fp_seed (post-burn-in x samples)."""
-    P, X = [], []
-    for p in nu1_grid:
-        x, y = fp_seed(mu0, p); ok = True
-        for _ in range(N_BURN):
-            x, y = designG_step(x, y, mu0, p)
-            if not in_box(x, y): ok = False; break
-        if not ok: continue
-        for _ in range(n_keep):
-            x, y = designG_step(x, y, mu0, p)
-            if not in_box(x, y): break
-            P.append(p); X.append(x)
-    return np.array(P), np.array(X)
-
-def _save_bif(ax, P, X, xlabel):
-    ax.plot(P, X, "k.", ms=0.2, alpha=0.5)
-    ax.set_xlabel(xlabel); ax.set_ylabel("$x$"); ax.grid(True, alpha=0.3)
 
 
 # ---- Manuscript Figure 10 (2026-11-08): three panels sharing the mu0 axis -- prey x, predator y and the two
@@ -775,53 +703,6 @@ def main():
     figL.tight_layout()
     _p = os.path.join(FIGDIR, "designG_lyapunov_mu0.png"); figL.savefig(_p, dpi=200, bbox_inches="tight", pad_inches=0.02); _manifest_append(_p)  # 2026-10-17: trim the white margin
     plt.close(figL)
-
-    # ---- Slice 1: mu0-sweep at nu1=2.5 (bounded box) ----
-    mu0_grid = _grid(1.0, 4.0, 0.005)
-    P1, X1 = bifurcation_points("mu0", mu0_grid, 2.5, 0.2, 0.0)
-    mu0_lyap = _grid(1.0, 4.0, 0.025)   # coarser grid for the costlier QR Lyapunov
-    lam1 = np.array([lyapunov_spectrum(0.2, 0.0, m, 2.5, n_iter=8000) for m in mu0_lyap])
-    fig, ax = plt.subplots(figsize=(9, 4)); _save_bif(ax, P1, X1, r"$\mu_0$")
-    ax.set_title(r"Prey on the extinction manifold $M_0$ ($y{=}0$): logistic period-doubling route to chaos"); fig.tight_layout()
-    # Distinct name: the canonical designG_bifurcation_mu0.png is the three-panel Figure 10;
-    # this v1 slice is only the M0-logistic diagnostic (kept, not overwriting v2).
-    _p = os.path.join(FIGDIR, "designG_bifurcation_mu0_M0logistic.png"); fig.savefig(_p, dpi=200); _manifest_append(_p); plt.close(fig)
-    fig, ax = plt.subplots(figsize=(9, 3.5))
-    ax.plot(mu0_lyap, lam1[:, 0], "b-", lw=0.8, label=r"$\lambda_\parallel$ (prey on $M_0$)")
-    ax.plot(mu0_lyap, lam1[:, 1], "r-", lw=0.8, label=r"$\lambda_\perp$ (transverse / predator)")
-    ax.axhline(0, color="k", lw=0.5); ax.set_xlabel(r"$\mu_0$"); ax.set_ylabel(r"$\lambda$")
-    ax.legend(); ax.grid(True, alpha=0.3); ax.set_title(r"On $M_0$ ($\nu_1=2.5$): prey chaos ($\lambda_\parallel>0$); transverse $\lambda_\perp=\langle\ln(\nu_1 x)\rangle$; closed form $\ln(\nu_1/4)<0$ at $\mu_0{=}4$")
-    ax.set_ylim(-1.5, 1.0)
-    fig.tight_layout(); _p = os.path.join(FIGDIR, "designG_lyapunov_mu0_M0logistic.png"); fig.savefig(_p, dpi=200); _manifest_append(_p); plt.close(fig)
-    # ---- Slice 2: nu1-sweeps across the unit-circle locus nu1 = 2 mu0/(mu0-2) at mu0 = 3 (locus 6)
-    # and mu0 = 3.5 (locus 14/3). The labels record what the sweeps SHOW (a hard onset with 1:5
-    # locking at mu0 = 3; a soft onset into a quasiperiodic circle at mu0 = 3.5); they are not a
-    # criticality classification -- no normal-form coefficient is computed here.
-    cases = [(3.0, 6.0, "observed: hard onset, 1:5 locking", (4.5, 6.6)),
-             (3.5, 14.0/3.0, "observed: soft onset, quasiperiodic circle", (4.0, 5.8))]
-    figB, axB = plt.subplots(1, 2, figsize=(13, 4.2))
-    figL, axL = plt.subplots(1, 2, figsize=(13, 4.2))
-    win = {}
-    for k, (mu0, nu1ns, label, (lo, hi)) in enumerate(cases):
-        P, X = nu1_sweep(mu0, _grid(lo, hi, 0.01))
-        win[str(mu0)] = [float(P.min()) if P.size else None, float(P.max()) if P.size else None]
-        _save_bif(axB[k], P, X, r"$\nu_1$")
-        axB[k].axvline(nu1ns, color="b", ls="--", lw=1, alpha=0.7)
-        axB[k].set_title(f"$\\mu_0={mu0}$ ({label})")
-        gl = _grid(lo, hi, 0.025)
-        lam = np.array([lyapunov_spectrum(*fp_seed(mu0, p), mu0, p, n_iter=8000) for p in gl])
-        axL[k].plot(gl, lam[:, 0], "b-", lw=0.8, label=r"$\lambda_1$")
-        axL[k].plot(gl, lam[:, 1], "r-", lw=0.8, label=r"$\lambda_2$")
-        axL[k].axhline(0, color="k", lw=0.5); axL[k].axvline(nu1ns, color="b", ls="--", lw=1, alpha=0.7)
-        axL[k].set_xlabel(r"$\nu_1$"); axL[k].set_ylabel(r"$\lambda$"); axL[k].legend(); axL[k].grid(True, alpha=0.3)
-        axL[k].set_title(f"$\\mu_0={mu0}$ ({label})")
-    figB.suptitle(r"Design-G $\nu_1$-sweeps across the unit-circle locus $\nu_1=2\mu_0/(\mu_0-2)$ at $\mu_0=3$ and $3.5$ (observed behaviour)")
-    figB.tight_layout(); _p = os.path.join(FIGDIR, "designG_bifurcation_nu1.png"); figB.savefig(_p, dpi=200); _manifest_append(_p); plt.close(figB)
-    figL.suptitle(r"Lyapunov spectrum: hard/locked ($\mu_0=3$) vs $\lambda_{\max}\approx0$ quasiperiodic ($\mu_0=3.5$)")
-    figL.tight_layout(); _p = os.path.join(FIGDIR, "designG_lyapunov_nu1.png"); figL.savefig(_p, dpi=200); _manifest_append(_p); plt.close(figL)
-    json.dump({"utc": datetime.now(timezone.utc).isoformat(),
-               "nu1_window_mu0_3": win.get("3.0"), "nu1_window_mu0_3.5": win.get("3.5")},
-              open(os.path.join(DATADIR, "designG_bifurcation_values.json"), "w"), indent=2)
 
     # The transverse exponent is negative inside periodic windows
     # of the high-mu0 region too, not "only in the chaotic band"; the values the manuscript

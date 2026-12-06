@@ -13,8 +13,8 @@ rational interval arithmetic the computer-assisted part of the proof of Proposit
 
 ## Version
 
-This is the bundle of manuscript revision v31 (November 2026): a 36-page main text with 14
-figures and a 56-page Supplementary Material with 3 figures. `codes/README.md` documents the
+This is the bundle of manuscript revision v33 (December 2026): a 37-page main text with 14
+figures and a 58-page Supplementary Material with 3 figures. `codes/README.md` documents the
 bundle.
 
 ## Layout
@@ -25,8 +25,7 @@ bundle.
                             compares against) and the validator's machine-readable record;
                             ics/ holds the archived random initial conditions (with SHA-256)
                             that the two Monte-Carlo sensitivity runs load
-    figures/                the figures the producers write (the manuscript's figures and the
-                            retained diagnostics)
+    figures/                the figures the producers write (the manuscript's figures)
     requirements.txt        pinned CPU dependencies: Python 3.10.x, numpy 1.26.4, numba 0.61.2,
                             matplotlib 3.9.2 (see codes/README.md for what the preflights check)
     payload_manifest.json   every other file of this repository and every file of the
@@ -42,7 +41,7 @@ validator gates, the quick smoke run and the FULL reproduction sequence.
     set -a; source codes/.designg_bindings.sh; set +a
     python -m pytest codes/test_designG_v4.py codes/test_designG_bifurcation.py \
                      codes/test_designG_invasion_exponents.py \
-                     codes/test_designG_stable_leaf.py -q    # 75 pass with the section files, 64 without (below)
+                     codes/test_designG_stable_leaf.py -q    # 71 pass with the section files, 60 without (below)
 
     cd codes && S=$(mktemp -d) && mkdir -p "$S/data" "$S/figs"
     DESIGNG_FIGDIR="$S/figs" DESIGNG_DATADIR="$S/data" DESIGNG_MANIFEST="$S/manifest.md" \
@@ -50,9 +49,9 @@ validator gates, the quick smoke run and the FULL reproduction sequence.
     python reproduce_designG_v1.py --regen "$S/data"                      # -> OVERALL: PASS
 
 The validator's manuscript-quotation gate reads the manuscript's `*_clean.tex` section files,
-which are not part of this repository. Eleven of the 75 tests run the
+which are not part of this repository. Eleven of the 71 tests run the
 validator or its quotation check and look for these files at the repository root: with the
-manuscript's seven `*_clean.tex` files copied there, all 75 pass; without them, those eleven fail
-and the other 64 pass. The figure run and `reproduce_designG_v1.py` do not read them. To run
+manuscript's seven `*_clean.tex` files copied there, all 71 pass; without them, those eleven fail
+and the other 60 pass. The figure run and `reproduce_designG_v1.py` do not read them. To run
 `validate_designG_v1.py` in full mode, point `DESIGNG_TEXDIR` at a directory holding them
 (the sequence is given in `codes/README.md`).

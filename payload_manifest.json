@@ -6,9 +6,9 @@
    "companion": "public companion repository: the bundle as codes/ (without code_availability.md) plus figures/, requirements.txt, README.md and LICENSE"
   },
   "counts": {
-   "artifacts": 68,
-   "bundle_rows": 42,
-   "companion_rows": 67
+   "artifacts": 58,
+   "bundle_rows": 38,
+   "companion_rows": 57
   },
   "generated_utc": "2026-11-21T19:09:31.398801+00:00"
  },
@@ -31,8 +31,8 @@
    ],
    "companion": {
     "path": "README.md",
-    "sha256": "fd910ea2e80b5319a52a04321c03e462c10b5a75c4314e52518c44dfd9c20f0d",
-    "size_bytes": 3660
+    "sha256": "e1e2e5fad7de5bacea1d7a170b1efc1dcae1481791b62f27b4bb33a0593b9571",
+    "size_bytes": 3603
    }
   },
   {
@@ -43,13 +43,13 @@
    ],
    "bundle": {
     "path": ".designg_bindings.sh",
-    "sha256": "b052ed4382debd5ddffbce14d519c4ec9b788532b31f70d6ac63f9417bbca69a",
-    "size_bytes": 688
+    "sha256": "21dfbc3fa9b1371bb29436e4625f51c6d3c52d412c49af4cb04647479d367c12",
+    "size_bytes": 534
    },
    "companion": {
     "path": "codes/.designg_bindings.sh",
-    "sha256": "b052ed4382debd5ddffbce14d519c4ec9b788532b31f70d6ac63f9417bbca69a",
-    "size_bytes": 688
+    "sha256": "21dfbc3fa9b1371bb29436e4625f51c6d3c52d412c49af4cb04647479d367c12",
+    "size_bytes": 534
    }
   },
   {
@@ -60,13 +60,13 @@
    ],
    "bundle": {
     "path": "README.md",
-    "sha256": "fccf6c0f303b38ab1fc0703c7ffe33f59881f520f07215adbee40ba093e10ba2",
-    "size_bytes": 47691
+    "sha256": "de289533fee33bdfd40cd103db104ee8c59d4a2d59cf4e84aafb1ef8a2a3742a",
+    "size_bytes": 46346
    },
    "companion": {
     "path": "codes/README.md",
-    "sha256": "fccf6c0f303b38ab1fc0703c7ffe33f59881f520f07215adbee40ba093e10ba2",
-    "size_bytes": 47691
+    "sha256": "de289533fee33bdfd40cd103db104ee8c59d4a2d59cf4e84aafb1ef8a2a3742a",
+    "size_bytes": 46346
    }
   },
   {
@@ -93,8 +93,8 @@
    ],
    "bundle": {
     "path": "code_availability.md",
-    "sha256": "0b5cd9fef5b97d1a8e77f9dfe04554c310e76d30c18b91509e891efcf1ead52b",
-    "size_bytes": 3740
+    "sha256": "7525e8b2f216ff53a21d010dc6c3fd60ca49a1aee710b78e2492f0c39658a40c",
+    "size_bytes": 3423
    }
   },
   {
@@ -105,30 +105,13 @@
    ],
    "bundle": {
     "path": "current_claims_designG_v1.json",
-    "sha256": "c6148722d53d323fa5f8332858eecc3dc5a5b6230b82f22a0f7f83e3bb93ec6e",
-    "size_bytes": 202880
+    "sha256": "4e48e2f41e74eaaed105b1e5444706c78a3fbf83bf96632f9cee4c6adfd6da20",
+    "size_bytes": 202882
    },
    "companion": {
     "path": "codes/current_claims_designG_v1.json",
-    "sha256": "c6148722d53d323fa5f8332858eecc3dc5a5b6230b82f22a0f7f83e3bb93ec6e",
-    "size_bytes": 202880
-   }
-  },
-  {
-   "artifact": "codes/data/designG/designG_bifurcation_values.json",
-   "targets": [
-    "bundle",
-    "companion"
-   ],
-   "bundle": {
-    "path": "data/designG/designG_bifurcation_values.json",
-    "sha256": "e40865e7437273a5c5eaccfb53711927be417a972d96993fa2476daf724639c8",
-    "size_bytes": 143
-   },
-   "companion": {
-    "path": "codes/data/designG/designG_bifurcation_values.json",
-    "sha256": "e40865e7437273a5c5eaccfb53711927be417a972d96993fa2476daf724639c8",
-    "size_bytes": 143
+    "sha256": "4e48e2f41e74eaaed105b1e5444706c78a3fbf83bf96632f9cee4c6adfd6da20",
+    "size_bytes": 202882
    }
   },
   {
@@ -370,40 +353,6 @@
    }
   },
   {
-   "artifact": "codes/data/designG/superseded/README.md",
-   "targets": [
-    "bundle",
-    "companion"
-   ],
-   "bundle": {
-    "path": "data/designG/superseded/README.md",
-    "sha256": "f888c58f00c5d5c5c7fe29a4987656fc26c066eb26676f54cc56e44670ebac33",
-    "size_bytes": 1800
-   },
-   "companion": {
-    "path": "codes/data/designG/superseded/README.md",
-    "sha256": "f888c58f00c5d5c5c7fe29a4987656fc26c066eb26676f54cc56e44670ebac33",
-    "size_bytes": 1800
-   }
-  },
-  {
-   "artifact": "codes/data/designG/superseded/designG_dynamics_v3_values.json",
-   "targets": [
-    "bundle",
-    "companion"
-   ],
-   "bundle": {
-    "path": "data/designG/superseded/designG_dynamics_v3_values.json",
-    "sha256": "80cd9141c36c7e748940e221da01cac1c10799379d5d3847a928658971488ef9",
-    "size_bytes": 55541
-   },
-   "companion": {
-    "path": "codes/data/designG/superseded/designG_dynamics_v3_values.json",
-    "sha256": "80cd9141c36c7e748940e221da01cac1c10799379d5d3847a928658971488ef9",
-    "size_bytes": 55541
-   }
-  },
-  {
    "artifact": "codes/data/designG/validation_designG_v1.json",
    "targets": [
     "bundle",
@@ -428,30 +377,13 @@
    ],
    "bundle": {
     "path": "designG_bifurcation_v2.py",
-    "sha256": "931bc485b92346a381414d14dac769f34608bc5f000bbd937ce117b991da0d78",
-    "size_bytes": 48189
+    "sha256": "217f5e41c96de538659e217db1302ef6f7c236de6b4cce6f1fc6663ec338e88d",
+    "size_bytes": 40958
    },
    "companion": {
     "path": "codes/designG_bifurcation_v2.py",
-    "sha256": "931bc485b92346a381414d14dac769f34608bc5f000bbd937ce117b991da0d78",
-    "size_bytes": 48189
-   }
-  },
-  {
-   "artifact": "codes/designG_dynamics_v3.py",
-   "targets": [
-    "bundle",
-    "companion"
-   ],
-   "bundle": {
-    "path": "designG_dynamics_v3.py",
-    "sha256": "bdddab49583d45ebeed6c50a51faae5e6f7373596fb5d209f43e55b0ba84ae16",
-    "size_bytes": 121798
-   },
-   "companion": {
-    "path": "codes/designG_dynamics_v3.py",
-    "sha256": "bdddab49583d45ebeed6c50a51faae5e6f7373596fb5d209f43e55b0ba84ae16",
-    "size_bytes": 121798
+    "sha256": "217f5e41c96de538659e217db1302ef6f7c236de6b4cce6f1fc6663ec338e88d",
+    "size_bytes": 40958
    }
   },
   {
@@ -462,13 +394,13 @@
    ],
    "bundle": {
     "path": "designG_dynamics_v4.py",
-    "sha256": "fc4d5708358cfd9e0a9c5f6890fdc3f152f62f8e19ec42d5c20196569ac709ce",
-    "size_bytes": 170509
+    "sha256": "4a8474a1e9163c864c1b588dbbef7c02350ce295d9f6ecb45dbddcd6e7f19d6e",
+    "size_bytes": 165277
    },
    "companion": {
     "path": "codes/designG_dynamics_v4.py",
-    "sha256": "fc4d5708358cfd9e0a9c5f6890fdc3f152f62f8e19ec42d5c20196569ac709ce",
-    "size_bytes": 170509
+    "sha256": "4a8474a1e9163c864c1b588dbbef7c02350ce295d9f6ecb45dbddcd6e7f19d6e",
+    "size_bytes": 165277
    }
   },
   {
@@ -479,13 +411,13 @@
    ],
    "bundle": {
     "path": "designG_ergodic_quadrature_v2.py",
-    "sha256": "00ae2fc2792a6bba9f69abaefe94c42a37225870a36f46909c22616605106217",
-    "size_bytes": 56945
+    "sha256": "d1e534be741dfa709428623f5fb827eae2dd010a9b38c9c99d840ef6e669882c",
+    "size_bytes": 56954
    },
    "companion": {
     "path": "codes/designG_ergodic_quadrature_v2.py",
-    "sha256": "00ae2fc2792a6bba9f69abaefe94c42a37225870a36f46909c22616605106217",
-    "size_bytes": 56945
+    "sha256": "d1e534be741dfa709428623f5fb827eae2dd010a9b38c9c99d840ef6e669882c",
+    "size_bytes": 56954
    }
   },
   {
@@ -598,13 +530,13 @@
    ],
    "bundle": {
     "path": "reproduce_designG_v1.py",
-    "sha256": "f1cc50f3bd5544b06fbc9817d126bba9e327d454ad180909f346ba6f4e5abcdf",
-    "size_bytes": 32036
+    "sha256": "d0a4711eb077c390d56af8504c71b5de04abb7ac70a876eff2955a6ef6d8f279",
+    "size_bytes": 31840
    },
    "companion": {
     "path": "codes/reproduce_designG_v1.py",
-    "sha256": "f1cc50f3bd5544b06fbc9817d126bba9e327d454ad180909f346ba6f4e5abcdf",
-    "size_bytes": 32036
+    "sha256": "d0a4711eb077c390d56af8504c71b5de04abb7ac70a876eff2955a6ef6d8f279",
+    "size_bytes": 31840
    }
   },
   {
@@ -632,13 +564,13 @@
    ],
    "bundle": {
     "path": "run_designG_figs.sh",
-    "sha256": "53c5edc022efe439b0aaf2c70076a53b3c4fd764373ef94b4b5e0746e6542281",
-    "size_bytes": 4274
+    "sha256": "d84272e24cb7eb780af5815e922750c58c1bddb5c4e6636815053f536b2fa025",
+    "size_bytes": 4214
    },
    "companion": {
     "path": "codes/run_designG_figs.sh",
-    "sha256": "53c5edc022efe439b0aaf2c70076a53b3c4fd764373ef94b4b5e0746e6542281",
-    "size_bytes": 4274
+    "sha256": "d84272e24cb7eb780af5815e922750c58c1bddb5c4e6636815053f536b2fa025",
+    "size_bytes": 4214
    }
   },
   {
@@ -666,13 +598,13 @@
    ],
    "bundle": {
     "path": "test_designG_bifurcation.py",
-    "sha256": "3f4b82f1035a4713bb524f6b499db2e8073074fc68a91d2177e211c255f6f8ae",
-    "size_bytes": 21156
+    "sha256": "d4421be85a0e5d80ccd153f7ab55e709ab3d5afe772797c3737cd6114d817664",
+    "size_bytes": 18733
    },
    "companion": {
     "path": "codes/test_designG_bifurcation.py",
-    "sha256": "3f4b82f1035a4713bb524f6b499db2e8073074fc68a91d2177e211c255f6f8ae",
-    "size_bytes": 21156
+    "sha256": "d4421be85a0e5d80ccd153f7ab55e709ab3d5afe772797c3737cd6114d817664",
+    "size_bytes": 18733
    }
   },
   {
@@ -717,13 +649,13 @@
    ],
    "bundle": {
     "path": "test_designG_v4.py",
-    "sha256": "2406aeb0cf24d4a7227f2418d661636d063a998bb739b1c490544bc560e44df5",
-    "size_bytes": 105875
+    "sha256": "6f53c93975c13bc06791a16098ac28782c8404b935fdab51ac3d7b6c2f49b9e5",
+    "size_bytes": 105878
    },
    "companion": {
     "path": "codes/test_designG_v4.py",
-    "sha256": "2406aeb0cf24d4a7227f2418d661636d063a998bb739b1c490544bc560e44df5",
-    "size_bytes": 105875
+    "sha256": "6f53c93975c13bc06791a16098ac28782c8404b935fdab51ac3d7b6c2f49b9e5",
+    "size_bytes": 105878
    }
   },
   {
@@ -734,13 +666,13 @@
    ],
    "bundle": {
     "path": "validate_designG_v1.py",
-    "sha256": "c1b13012a597ecb8f2528871470e95ab5bde5dcfb06475fbe087cdb84a84c9f2",
-    "size_bytes": 106672
+    "sha256": "b2bdbcdec503edf0900d373c3f2f8432594d63a0baca804424bc73f65b81374c",
+    "size_bytes": 106616
    },
    "companion": {
     "path": "codes/validate_designG_v1.py",
-    "sha256": "c1b13012a597ecb8f2528871470e95ab5bde5dcfb06475fbe087cdb84a84c9f2",
-    "size_bytes": 106672
+    "sha256": "b2bdbcdec503edf0900d373c3f2f8432594d63a0baca804424bc73f65b81374c",
+    "size_bytes": 106616
    }
   },
   {
@@ -777,28 +709,6 @@
    }
   },
   {
-   "artifact": "figures/designG_bifurcation_mu0_M0logistic.png",
-   "targets": [
-    "companion"
-   ],
-   "companion": {
-    "path": "figures/designG_bifurcation_mu0_M0logistic.png",
-    "sha256": "69aba40311478c05aa25ebc3adcde44d00b78e87c9c8059d74b67d622dd9a721",
-    "size_bytes": 259412
-   }
-  },
-  {
-   "artifact": "figures/designG_bifurcation_nu1.png",
-   "targets": [
-    "companion"
-   ],
-   "companion": {
-    "path": "figures/designG_bifurcation_nu1.png",
-    "sha256": "f0a19ad6e79dc64cbaacf91eb346a4672a1a60800d9e179206859dc34f649cdf",
-    "size_bytes": 291363
-   }
-  },
-  {
    "artifact": "figures/designG_equilibrium_potential.png",
    "targets": [
     "companion"
@@ -807,17 +717,6 @@
     "path": "figures/designG_equilibrium_potential.png",
     "sha256": "3243435aeb7f318eacac252f8440da6c2ceabbe5d93a092a1f3f879f8584344f",
     "size_bytes": 37879
-   }
-  },
-  {
-   "artifact": "figures/designG_exact_skew.png",
-   "targets": [
-    "companion"
-   ],
-   "companion": {
-    "path": "figures/designG_exact_skew.png",
-    "sha256": "67635ed0ab13f17a35c51cfea3e5719677f27a04021678374394b8437d7e919c",
-    "size_bytes": 90407
    }
   },
   {
@@ -865,17 +764,6 @@
    }
   },
   {
-   "artifact": "figures/designG_lambda_convergence.png",
-   "targets": [
-    "companion"
-   ],
-   "companion": {
-    "path": "figures/designG_lambda_convergence.png",
-    "sha256": "e8df30259aa19efc1376b5ed43f92286b7ac55ba13d00c12b8397fc64494fc66",
-    "size_bytes": 87279
-   }
-  },
-  {
    "artifact": "figures/designG_lambda_vs_nu1.png",
    "targets": [
     "companion"
@@ -895,28 +783,6 @@
     "path": "figures/designG_lyapunov_mu0.png",
     "sha256": "40c2f59a3d8342356184e87f91ccd13ff886af8cb7286a455ccdec9353df52ab",
     "size_bytes": 93481
-   }
-  },
-  {
-   "artifact": "figures/designG_lyapunov_mu0_M0logistic.png",
-   "targets": [
-    "companion"
-   ],
-   "companion": {
-    "path": "figures/designG_lyapunov_mu0_M0logistic.png",
-    "sha256": "97ac07e3988b6254284b356ae49ea4b90ebd1c28aee97165876603971d93358c",
-    "size_bytes": 91190
-   }
-  },
-  {
-   "artifact": "figures/designG_lyapunov_nu1.png",
-   "targets": [
-    "companion"
-   ],
-   "companion": {
-    "path": "figures/designG_lyapunov_nu1.png",
-    "sha256": "56d5e69174f4a22dbbfa8c3c3be472d2ba7b9ad12585d9d7f615caf14ac78f02",
-    "size_bytes": 130840
    }
   },
   {
